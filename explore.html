@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Moods</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>♫ Music Mood Studio</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/moods">Explore</a>
+        <a href="/songs">All Songs</a>
+        <a href="/favourites">Favourites</a>
+    </div>
+</nav>
+
+<section class="page-heading">
+    <h1>Explore Your Mood</h1>
+    <p>Select your mood to discover songs.</p>
+</section>
+
+<section class="mood-container">
+
+    {% for mood in moods %}
+
+    <div class="mood-card">
+
+        <div class="mood-icon">
+            {% if mood.mood_name == "happy" %}
+                😊
+            {% elif mood.mood_name == "sad" %}
+                😢
+            {% elif mood.mood_name == "energetic" %}
+                ⚡
+            {% elif mood.mood_name == "relaxed" %}
+                🌙
+            {% else %}
+                🎵
+            {% endif %}
+        </div>
+
+        <h2>{{ mood.mood_name.title() }}</h2>
+
+        <p>{{ mood.description }}</p>
+
+        <a href="/moods/{{ mood.mood_name }}" class="btn">
+            Explore Songs
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<footer>
+    <p>© 2026 Music Mood Studio</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Mood Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>♫ Music Mood Studio</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/moods">Explore</a>
+        <a href="/songs">All Songs</a>
+        <a href="/favourites">Favourites</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Music for Every Mood</h1>
+    <p>Discover songs that match your feelings.</p>
+    <a href="/moods" class="btn">Explore Music</a>
+</section>
+
+<section class="dashboard">
+    <h2>Your Music Dashboard</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>{{ total_moods }}</h3>
+            <p>Total Moods</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ total_songs }}</h3>
+            <p>Total Songs</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ total_favourites }}</h3>
+            <p>Your Favourites</p>
+        </div>
+    </div>
+</section>
+
+<section class="home-bottom">
+    <h2>Let Music Change Your Mood</h2>
+    <p>Choose your mood and enjoy your favourite music.</p>
+    <a href="/songs" class="btn">Listen Now</a>
+</section>
+
+<footer>
+    <p>© 2026 Music Mood Studio | Made with ♡</p>
+</footer>
+
+</body>
+</html>

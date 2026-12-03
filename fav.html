@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favourites</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>♫ Music Mood Studio</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/moods">Explore</a>
+        <a href="/songs">All Songs</a>
+        <a href="/favourites">Favourites</a>
+    </div>
+</nav>
+
+<section class="page-heading">
+    <h1>My Favourite Songs ♡</h1>
+    <p>Your personally selected music collection.</p>
+</section>
+
+<section class="song-container">
+
+    {% for song in songs %}
+
+    <div class="song-card">
+
+        <div class="song-icon">💜</div>
+
+        <h2>{{ song.song_name }}</h2>
+
+        <p>Artist: {{ song.artist }}</p>
+
+        <p>Genre: {{ song.genre }}</p>
+
+        {% if song.audio_url %}
+
+        <audio controls preload="metadata">
+            <source src="{{ song.audio_url }}" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        {% else %}
+
+        <p class="error-message">Audio file not found.</p>
+
+        {% endif %}
+
+        <a href="/remove-favourite/{{ song.id }}" class="remove-btn">
+            Remove Favourite
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-message">
+        <h2>No Favourites Yet 💜</h2>
+        <p>Add songs from the All Songs page.</p>
+        <a href="/songs" class="btn">Explore Songs</a>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<footer>
+    <p>© 2026 Music Mood Studio</p>
+</footer>
+
+</body>
+</html>
